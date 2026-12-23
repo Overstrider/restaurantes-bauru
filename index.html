@@ -44,11 +44,13 @@
   .cat-Árabe { --c:#059669; --cat-bg:#D1FAE5; --cat-text:#065F46; }
   .cat-Pizza { --c:#DC2626; --cat-bg:#FEE2E2; --cat-text:#991B1B; }
   .cat-Variado { --c:#2563EB; --cat-bg:#DBEAFE; --cat-text:#1E40AF; }
+  .cat-Empanadas { --c:#7C3AED; --cat-bg:#EDE9FE; --cat-text:#5B21B6; }
   @media (prefers-color-scheme: dark) {
     .cat-Hambúrguer { --c:#F59E0B; --cat-bg:rgba(217,119,6,.28); --cat-text:#FCD34D; }
     .cat-Árabe { --c:#10B981; --cat-bg:rgba(5,150,105,.28); --cat-text:#6EE7B7; }
     .cat-Pizza { --c:#EF4444; --cat-bg:rgba(220,38,38,.28); --cat-text:#FCA5A5; }
     .cat-Variado { --c:#3B82F6; --cat-bg:rgba(37,99,235,.28); --cat-text:#93C5FD; }
+    .cat-Empanadas { --c:#8B5CF6; --cat-bg:rgba(124,58,237,.30); --cat-text:#C4B5FD; }
   }
 </style>
 </head>
@@ -86,11 +88,12 @@ const RESTAURANTS = [
   { name: "430 Gradi Bauru", categories: ["Pizza"], neighborhood: "Jardim Aeroporto", meals: ["Jantar"], openDays: ["ter","qua","qui","sex","sab","dom"], hoursSummary: "Ter–Qui e Dom 18h–23h · Sex e Sáb 18h–00h (fecha Seg)", price: "$$", rating: "4,8 (584)", rainSensitive: false, notes: "Pizza napoletana." },
   { name: "Apprezzi Pizza Bar", categories: ["Pizza"], neighborhood: "Vila Aviação", meals: ["Jantar"], openDays: ["ter","qua","qui","sex","sab","dom"], hoursSummary: "Ter–Qui e Dom 18h–23h · Sex e Sáb 18h–23h15 (fecha Seg)", price: "$$", rating: "4,6 (368)", rainSensitive: false, notes: "Pizza napoletana." },
   { name: "Villaggio Mall Center", categories: ["Variado","Pizza","Árabe"], neighborhood: "Vila Aviação", meals: ["Almoço","Jantar"], openDays: ["seg","ter","qua","qui","sex","sab","dom"], hoursSummary: "Seg–Ter 17h–22h · Qua–Sex 11h–22h · Sáb 12h–23h · Dom 12h–22h", price: "Variado", rating: "4,6 (2.507)", rainSensitive: false, notes: "Mall gastronômico com pizza, sushi, árabe e outras opções." },
-  { name: "Forneria Caetano", categories: ["Pizza"], neighborhood: "Paineiras", meals: ["Jantar"], openDays: ["ter","qua","qui","sex","sab","dom"], hoursSummary: "Ter–Dom 19h–23h (fecha Seg)", price: "$$", rating: "4,6 (452)", rainSensitive: false, notes: "Pizza tradicional brasileira com ambiente aconchegante." }
+  { name: "Forneria Caetano", categories: ["Pizza"], neighborhood: "Paineiras", meals: ["Jantar"], openDays: ["ter","qua","qui","sex","sab","dom"], hoursSummary: "Ter–Dom 19h–23h (fecha Seg)", price: "$$", rating: "4,6 (452)", rainSensitive: false, notes: "Pizza tradicional brasileira com ambiente aconchegante." },
+  { name: "Empanadaria", categories: ["Empanadas"], neighborhood: "Vila Santa Teresa", meals: ["Almoço","Jantar"], openDays: ["ter","qua","qui","sex","sab","dom"], hoursSummary: "Ter–Sex 12h–22h · Sáb 16h–22h · Dom 17h–21h (fecha Seg)", price: "$$", rating: "5,0 (143)", rainSensitive: false, notes: "Empanadas artesanais (R. Eng. Saint Martin, 20-61). Tem opções vegetarianas: Caramela (cebola caramelizada e queijo), Verdu (escarola e ricota), Caprese, Parmito (palmito), Canastra e Gogô (goiabada com gorgonzola); sem opção vegana confirmada. Almoço de Ter a Sex e jantar." }
 ];
 // ====================================================================
 
-const CATS = ["Hambúrguer","Árabe","Pizza","Variado"];
+const CATS = ["Hambúrguer","Árabe","Pizza","Variado","Empanadas"];
 const MEALS = ["Café da manhã","Almoço","Jantar"];
 const DAYS = [["seg","Seg"],["ter","Ter"],["qua","Qua"],["qui","Qui"],["sex","Sex"],["sab","Sáb"],["dom","Dom"]];
 const TODAY = DAYS[(new Date().getDay() + 6) % 7][0];
