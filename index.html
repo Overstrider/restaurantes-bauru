@@ -45,12 +45,16 @@
   .cat-Pizza { --c:#DC2626; --cat-bg:#FEE2E2; --cat-text:#991B1B; }
   .cat-Variado { --c:#2563EB; --cat-bg:#DBEAFE; --cat-text:#1E40AF; }
   .cat-Empanadas { --c:#7C3AED; --cat-bg:#EDE9FE; --cat-text:#5B21B6; }
+  .cat-Confeitaria { --c:#DB2777; --cat-bg:#FCE7F3; --cat-text:#9D174D; }
+  .cat-Café { --c:#0891B2; --cat-bg:#CFFAFE; --cat-text:#155E75; }
   @media (prefers-color-scheme: dark) {
     .cat-Hambúrguer { --c:#F59E0B; --cat-bg:rgba(217,119,6,.28); --cat-text:#FCD34D; }
     .cat-Árabe { --c:#10B981; --cat-bg:rgba(5,150,105,.28); --cat-text:#6EE7B7; }
     .cat-Pizza { --c:#EF4444; --cat-bg:rgba(220,38,38,.28); --cat-text:#FCA5A5; }
     .cat-Variado { --c:#3B82F6; --cat-bg:rgba(37,99,235,.28); --cat-text:#93C5FD; }
     .cat-Empanadas { --c:#8B5CF6; --cat-bg:rgba(124,58,237,.30); --cat-text:#C4B5FD; }
+    .cat-Confeitaria { --c:#EC4899; --cat-bg:rgba(219,39,119,.28); --cat-text:#F9A8D4; }
+    .cat-Café { --c:#06B6D4; --cat-bg:rgba(8,145,178,.28); --cat-text:#67E8F9; }
   }
 </style>
 </head>
@@ -89,12 +93,18 @@ const RESTAURANTS = [
   { name: "Apprezzi Pizza Bar", categories: ["Pizza"], neighborhood: "Vila Aviação", meals: ["Jantar"], openDays: ["ter","qua","qui","sex","sab","dom"], hoursSummary: "Ter–Qui e Dom 18h–23h · Sex e Sáb 18h–23h15 (fecha Seg)", price: "$$", rating: "4,6 (368)", rainSensitive: false, notes: "Pizza napoletana." },
   { name: "Villaggio Mall Center", categories: ["Variado","Pizza","Árabe"], neighborhood: "Vila Aviação", meals: ["Almoço","Jantar"], openDays: ["seg","ter","qua","qui","sex","sab","dom"], hoursSummary: "Seg–Ter 17h–22h · Qua–Sex 11h–22h · Sáb 12h–23h · Dom 12h–22h", price: "Variado", rating: "4,6 (2.507)", rainSensitive: false, notes: "Mall gastronômico com pizza, sushi, árabe e outras opções." },
   { name: "Forneria Caetano", categories: ["Pizza"], neighborhood: "Paineiras", meals: ["Jantar"], openDays: ["ter","qua","qui","sex","sab","dom"], hoursSummary: "Ter–Dom 19h–23h (fecha Seg)", price: "$$", rating: "4,6 (452)", rainSensitive: false, notes: "Pizza tradicional brasileira com ambiente aconchegante." },
-  { name: "Empanadaria", categories: ["Empanadas"], neighborhood: "Vila Santa Teresa", meals: ["Almoço","Jantar"], openDays: ["ter","qua","qui","sex","sab","dom"], hoursSummary: "Ter–Sex 12h–22h · Sáb 16h–22h · Dom 17h–21h (fecha Seg)", price: "$$", rating: "5,0 (143)", rainSensitive: false, notes: "Empanadas artesanais (R. Eng. Saint Martin, 20-61). Tem opções vegetarianas: Caramela (cebola caramelizada e queijo), Verdu (escarola e ricota), Caprese, Parmito (palmito), Canastra e Gogô (goiabada com gorgonzola); sem opção vegana confirmada. Almoço de Ter a Sex e jantar." }
+  { name: "Empanadaria", categories: ["Empanadas"], neighborhood: "Vila Santa Teresa", meals: ["Almoço","Jantar"], openDays: ["ter","qua","qui","sex","sab","dom"], hoursSummary: "Ter–Sex 12h–22h · Sáb 16h–22h · Dom 17h–21h (fecha Seg)", price: "$$", rating: "5,0 (143)", rainSensitive: false, notes: "Empanadas artesanais (R. Eng. Saint Martin, 20-61). Tem opções vegetarianas: Caramela (cebola caramelizada e queijo), Verdu (escarola e ricota), Caprese, Parmito (palmito), Canastra e Gogô (goiabada com gorgonzola); sem opção vegana confirmada. Almoço de Ter a Sex e jantar." },
+  { name: "Dona Baunilha", categories: ["Confeitaria","Café"], neighborhood: "Jardim Estoril", meals: ["Café da manhã","Café da tarde"], openDays: ["seg","qua","qui","sex","sab","dom"], hoursSummary: "Seg e Qua–Dom 8h–20h (fecha Ter)", price: "—", rating: "4,7 (1.243)", rainSensitive: false, notes: "Doceria e cafeteria artesanal (Av. Com. José da Silva Martha, 07-08; também tem unidade no Bauru Shopping). Doces, bolos, waffles, cookies e salgados (croissants, esfirras, tortas). Tem opções vegetarianas no cardápio; sem opção vegana confirmada." },
+  { name: "Tetê Confeitaria", categories: ["Confeitaria","Café"], neighborhood: "Vila Noemy", meals: ["Café da manhã","Café da tarde"], openDays: ["seg","ter","qua","qui","sex","sab"], hoursSummary: "Seg–Sáb 9h–21h (fecha Dom)", price: "$$", rating: "4,6 (1.891)", rainSensitive: false, notes: "Confeitaria, gelateria e café com deck ao ar livre (R. Treze de Maio, 20-10; também tem unidade no Villaggio Mall aberta todos os dias 9h–23h). Doces artesanais, croissants, cheesecakes, gelatos e salgados. Sem opção vegana confirmada." },
+  { name: "L'Atelier Sucré Maison", categories: ["Confeitaria","Café"], neighborhood: "Jardim Estoril", meals: ["Café da manhã","Almoço","Café da tarde"], openDays: ["ter","qua","qui","sex","sab","dom"], hoursSummary: "Ter–Sex 10h–20h · Sáb 8h–20h · Dom 8h–19h (fecha Seg)", price: "—", rating: "4,7 (414)", rainSensitive: false, notes: "Pâtisserie e boulangerie francesa (Av. Com. José da Silva Martha, 644; loja conceito da chef Deborah Franciscato). Macarons, croissants premiados, éclairs, brunch e pratos de café francês. Sem opção vegana confirmada." },
+  { name: "Erica Pâtisserie", categories: ["Confeitaria"], neighborhood: "Jardim Europa", meals: ["Café da tarde"], openDays: ["seg","ter","qua","qui","sex","sab","dom"], hoursSummary: "Todos os dias 10h–19h", price: "—", rating: "4,2 (16)", rainSensitive: false, notes: "Pâtisserie e doceria (Av. Getúlio Vargas, 18-46, Lj 1). Aberta todos os dias; sem cardápio online detalhado para confirmar opções veganas." },
+  { name: "Jolie Café", categories: ["Café"], neighborhood: "Vila Universitária", meals: ["Café da manhã","Almoço","Café da tarde"], openDays: ["seg","ter","qua","qui","sab"], hoursSummary: "Seg–Qui 8h–19h30 · Sáb 8h–12h30 (fecha Sex e Dom)", price: "$$", rating: "4,8 (594)", rainSensitive: false, notes: "Cafeteria com grãos especiais (R. Eng. Saint Martin, 25-45). Destaque para várias opções veganas e vegetarianas (tostada de cheddar vegano, wrap de falafel, tabule, latte gelado vegano com leite de amêndoa e brownie vegano)." },
+  { name: "Nemui Café", categories: ["Café"], neighborhood: "Vila Nova Cidade Universitária", meals: ["Café da manhã","Café da tarde"], openDays: ["sab","dom"], hoursSummary: "Sáb 13h–17h · Dom 9h–17h (fecha Seg–Sex)", price: "$$", rating: "4,9 (38)", rainSensitive: false, notes: "Cafeteria em Bauru (R. Eduardo Vergueiro de Lorena, 159). Atenção: abre apenas aos sábados (tarde) e domingos. Sem cardápio online detalhado para confirmar opções veganas." }
 ];
 // ====================================================================
 
-const CATS = ["Hambúrguer","Árabe","Pizza","Variado","Empanadas"];
-const MEALS = ["Café da manhã","Almoço","Jantar"];
+const CATS = ["Hambúrguer","Árabe","Pizza","Variado","Empanadas","Confeitaria","Café"];
+const MEALS = ["Café da manhã","Almoço","Café da tarde","Jantar"];
 const DAYS = [["seg","Seg"],["ter","Ter"],["qua","Qua"],["qui","Qui"],["sex","Sex"],["sab","Sáb"],["dom","Dom"]];
 const TODAY = DAYS[(new Date().getDay() + 6) % 7][0];
 
